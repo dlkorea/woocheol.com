@@ -31,7 +31,7 @@ GitHub Pages가 `main`을 그대로 공개합니다(빌드 단계 없음). `main
 ## 홈 화면 공정성 규칙 (`tools/check-balance.mjs`가 검사)
 
 1. 홈의 `<title>`, `description`, `og:title`, `og:description`, 첫 화면(hero), 회사 소개, 앱 섹션 안내 문구에는 어떤 앱의 이름이나 주제어(`tools/apps.json`의 `names`, `keywords`)도 넣지 않습니다. 회사 이야기만 합니다.
-2. `tools/apps.json`의 모든 앱이 홈에 카드를 정확히 하나씩 가지며, 카드 순서는 `apps` 배열 순서(등록 순)와 같습니다. 순서를 바꾸려면 사용자 승인이 필요합니다.
+2. `tools/apps.json`의 모든 앱이 홈에 카드를 정확히 하나씩 가지며, 카드 순서는 `apps` 배열 순서(등록 순)와 같습니다. 순서를 바꿀 때는 다른 앱 몫까지 살피고 마케팅·디자인 피드백을 받아 판단하고 결과를 보고합니다.
 3. 카드는 모두 같은 틀입니다. `<header class="app-head">`(`<img class="app-icon">` 아이콘 `/assets/apps/<slug>.png` 정사각 PNG, 128px 이상(글자형 아이콘은 256px 권장 — 화면 56px·3배 화면 168px) + `<h3>` 앱 이름과 `<span class="app-tagline">` 한 줄 설명) + `<p>` 소개 + `<p class="app-actions">` 스토어 배지 겸 받기 버튼 `<a class="badge">`(웹 서비스는 「웹에서 열기」) + `<p class="app-more">` 보조 링크(개인정보처리방침 등).
    제목·소개 글자 수, 문단·링크·배지 개수의 상한은 `tools/apps.json`의 `limits`로 모두에게 같습니다. 영어·스페인어는 같은 뜻에 글자가 더 들어 `homes`의 `limits`로 글자 수 상한만 늘립니다(그 언어 안에서는 모든 앱이 같음).
 4. 카드 안에서 사이트 내부로 가는 링크는 자기 앱 `path` 아래로만 겁니다.
