@@ -40,7 +40,7 @@ jobs:
           if [ -n "$files" ]; then
             gh pr edit "$PR" --add-label "공용 영역"
             {
-              echo "### 공용 영역 수정 — 사용자 승인 필요"
+              echo "### 공용 영역 수정 — 다른 앱 몫까지 살피고 판단(결과 보고)"
               echo "$files" | sed 's/^/- /'
             } >> "$GITHUB_STEP_SUMMARY"
           else
