@@ -47,6 +47,8 @@ GitHub Pages가 `main`을 그대로 공개합니다(빌드 단계 없음). `main
 ## 작업 방식
 
 - `main`에 직접 푸시하지 않습니다. 자기 브랜치에서 작은 PR로 올립니다.
-- PR은 사용자가 머지합니다. 에이전트는 머지하지 않습니다(`gh pr merge --admin` 금지).
+- PR은 만든 에이전트가 직접 머지합니다(우철님 위임, 2026-11-29): `node tools/check-balance.mjs` 통과 → PR 검사 `balance`·`shared-area`가 실제로 뜨고 통과한 뒤 `gh pr merge --merge --delete-branch`. `--admin`은 금지입니다.
+- `공용 영역` 라벨이 붙은 PR은 사용자 승인을 받은 뒤에만 머지합니다.
+- 머지한 뒤 공개 사이트(woocheol.com)에 반영됐는지 확인합니다.
 - PR이 공용 영역을 건드리면 자동으로 `공용 영역` 라벨이 붙습니다. 이 라벨을 직접 떼지 않습니다.
 - 다른 PR과 같은 파일(특히 `index.html`)을 고쳐 충돌하면, 먼저 머지된 쪽에 맞춰 rebase합니다.
